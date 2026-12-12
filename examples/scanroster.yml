@@ -1,0 +1,65 @@
+# scanroster 配置示例：从多种来源提取节点并更新 scanPort-exporter 的 config.yml
+# 字段匹配全部可配置：表格类来源用 columns（列名），api 来源用 fields（JSON 路径）
+
+target:
+  config_file: config.yml          # scanPort-exporter 的配置文件路径
+  reload_url: ""                   # 可选：写入且有变更后调用，如 http://127.0.0.1:9106/reload
+
+strategy: merge                    # merge：按 node_ip 合并更新；replace：全量替换
+prune: false                       # merge 模式下是否删除来源中不存在的节点
+
+defaults:
+  ports: "80,443"                  # 行内缺少端口列/值为空时的默认端口
+
+sources:
+  # 本地 CSV 表格（也支持 .md / .html，可用 format 显式指定）
+  - name: local-csv
+    type: file
+    path: nodes.csv
+    columns:
+      node_ip: ["IP地址", "IP"]    # 字符串或别名列表，大小写不敏感
+      hostname: "主机名"
+      ports: "端口"
+
+  # 本地 Markdown 文档中的表格
+  # - name: local-md
+  #   type: file
+  #   path: nodes.md
+  #   columns:
+  #     node_ip: "ip"
+  #     hostname: "hostname"
+  #     ports: ["port list", "ports"]
+
+  # Confluence 页面（Virtomize/confluence-go-api）
+  # - name: wiki
+  #   type: confluence
+  #   url: https://wiki.example.com        # 基础地址，自动补 /rest/api
+  #   space: OPS
+  #   title: "节点清单"                     # 或改用 page_id: "12345"
+  #   username: admin                      # 留空则按 PAT Bearer 认证
+  #   token_env: CONFLUENCE_TOKEN          # 从环境变量读取 token
+  #   columns:
+  #     node_ip: "IP地址"
+  #     hostname: "主机名"
+  #     ports: "端口列表"
+
+  # 通用 HTTP 页面（HTML / Markdown / CSV，自动识别或 format 指定）
+  # - name: http-page
+  #   type: http
+  #   url: https://example.com/nodes.html
+  #   headers:
+  #     Authorization: "Bearer xxx"
+  #   columns:
+  #     node_ip: "IP"
+  #     hostname: "Hostname"
+  #     ports: "Ports"
+
+  # JSON API（items_path 定位数组，fields 配置字段路径，支持 a.b.c 与数组下标）
+  # - name: cmdb
+  #   type: api
+  #   url: https://cmdb.example.com/api/nodes
+  #   items_path: data.items               # 留空表示响应根即数组
+  #   fields:
+  #     node_ip: addr
+  #     hostname: meta.name
+  #     ports: port_list                   # 数组值自动拼成 "9200,9300"

@@ -1,0 +1,11 @@
+# scanPort-exporter 配置示例（scanroster 只维护 scan_address_port 段）
+scan_address_port:
+  - node_ip: 192.168.1.10
+    ports: "80"
+    hostname: "manager"
+
+timeout_ms: 200      # 单端口拨号超时（毫秒）
+process: 58          # 单节点端口并发
+node_process: 5      # 节点并发
+scan_interval: 185   # 后台扫描周期（秒）
+debug: false
