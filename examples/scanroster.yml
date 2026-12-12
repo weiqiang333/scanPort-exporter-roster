@@ -34,14 +34,14 @@ sources:
   # - name: wiki
   #   type: confluence
   #   url: https://wiki.example.com        # 基础地址，自动补 /rest/api
-  #   space: OPS
+  #   space: OPS                           # 空间名称
   #   title: "节点清单"                     # 或改用 page_id: "12345"
-  #   username: admin                      # 留空则按 PAT Bearer 认证
+  #   username: admin                      # 留空则按 PAT Bearer 认证（使用 token，需留空）
   #   token_env: CONFLUENCE_TOKEN          # 从环境变量读取 token
   #   columns:
-  #     node_ip: "IP地址"
+  #     node_ip: ["公网IP", "公网 IP", "IP地址"]     # 页面实际表头为“公网 IP”（含空格）
   #     hostname: "主机名"
-  #     ports: "端口列表"
+  #     ports: "端口列表"                  # 页面无此列时自动用 defaults.ports
 
   # 通用 HTTP 页面（HTML / Markdown / CSV，自动识别或 format 指定）
   # - name: http-page
