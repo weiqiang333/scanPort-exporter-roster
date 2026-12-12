@@ -49,6 +49,28 @@
 
 `url` 也可以直接写完整的 REST 根（以 `/rest/api` 结尾时不再追加）。Cloud 站点填 `https://<domain>.atlassian.net/wiki`。自签证书加 `insecure: true`。
 
+### 行过滤与 hostname 清洗
+
+表格类来源（confluence / http / file）都支持 `row_filter` 与 `hostname` 可选规则。典型场景：wiki 清单里混着云资产与 NAT/代理条目，只想要云资产；用途列带着很长的 DNS 快照后缀：
+
+```yaml
+- name: wiki
+  type: confluence
+  url: https://wiki.example.com
+  page_id: "12345"
+  token_env: CONFLUENCE_TOKEN          # username 留空走 PAT Bearer 认证
+  columns:
+    node_ip: ["公网IP", "公网 IP"]
+    hostname: "用途"
+  row_filter:
+    column: "账号.*"                   # 定位“账号 / 地域 / 资源”列
+    contains_any: ["阿里云", "ECS /", "AWS "]   # 或关系，只保留云资产行
+  hostname:
+    take: last_word                    # 用途按空格分割取最后一段
+```
+
+字段语义与边界行为见 [配置参考](configuration.md#row_filter-与-hostname行过滤与主机名清洗)。
+
 ## http：通用文档页面
 
 抓取任意 URL 返回的文档，支持 HTML、Markdown、CSV 三种表格载体。

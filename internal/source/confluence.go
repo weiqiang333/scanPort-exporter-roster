@@ -50,7 +50,7 @@ func (s *confluenceSource) Fetch(_ context.Context) ([]model.Node, error) {
 	if err != nil {
 		return nil, fmt.Errorf("source %q: %w", s.cfg.Name, err)
 	}
-	nodes, err := nodesFromTables(tables, s.cfg.Columns, s.defaults)
+	nodes, err := nodesFromTablesWithRules(tables, s.cfg, s.defaults)
 	if err != nil {
 		return nil, fmt.Errorf("source %q: %w", s.cfg.Name, err)
 	}

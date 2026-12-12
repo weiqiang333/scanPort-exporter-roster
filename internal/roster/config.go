@@ -60,6 +60,10 @@ type SourceConfig struct {
 	// table sources (confluence / http / file): column name matching
 	Columns map[string]Match `yaml:"columns"`
 
+	// table sources: optional row filtering and hostname cleanup
+	RowFilter RowFilter    `yaml:"row_filter"`
+	Hostname  HostnameRule `yaml:"hostname"`
+
 	// api source: JSON field path matching
 	ItemsPath string            `yaml:"items_path"`
 	Fields    map[string]string `yaml:"fields"`

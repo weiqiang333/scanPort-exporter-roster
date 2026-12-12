@@ -34,12 +34,12 @@ internal/cli      编排：原子写入、可选 /reload、退出码
 | 模块 | 职责 |
 | --- | --- |
 | `internal/model` | 节点词汇表，全项目唯一的节点结构 |
-| `internal/roster` | `scanroster.yml` 的结构、默认值与校验（含列名匹配器 `Match`） |
-| `internal/source` | `Source` 接口与四个实现；共享表格提取（`table.go`）、CSV/Markdown/HTML 解析器、HTTP 客户端 |
+| `internal/roster` | `scanroster.yml` 的结构、默认值与校验（含列名匹配器 `Match` 与 `RowFilter`/`HostnameRule` 规则类型） |
+| `internal/source` | `Source` 接口与四个实现；共享表格提取（`table.go`）、行过滤与 hostname 清洗（`rules.go`）、CSV/Markdown/HTML 解析器、HTTP 客户端 |
 | `internal/merge` | 基于 `yaml.Node` 树编辑 `scan_address_port`，保留注释与无关键 |
 | `internal/cli` | 命令解析、来源编排、原子写入、热加载 |
 
-表格类来源（confluence / http / file）共用同一条提取管线：解析出表格列表，选第一张表头匹配 `columns.node_ip` 的表，按列映射生成节点。因此新增文档格式只需新增一个解析器。
+表格类来源（confluence / http / file）共用同一条提取管线：解析出表格列表，经 `nodesFromTablesWithRules` 包装器先按 `row_filter` 过滤行，再选第一张表头匹配 `columns.node_ip` 的表按列映射生成节点，最后按 `hostname` 规则清洗主机名。原提取函数 `nodesFromTables` 保持不变，规则未配置时行为与旧版一致。因此新增文档格式只需新增一个解析器。
 
 ## 合并语义
 

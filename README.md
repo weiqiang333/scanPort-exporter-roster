@@ -9,20 +9,21 @@ Keep the [scanPort-exporter](https://github.com/weiqiang333/scanPort-exporter) n
 ## Table of Contents
 
 - [scanroster](#scanroster)
-  - [Table of Contents](#table-of-contents)
-  - [Features](#features)
-  - [How It Works](#how-it-works)
-  - [Quick Start](#quick-start)
-  - [Configuration](#configuration)
-  - [CLI Reference](#cli-reference)
-  - [Documentation](#documentation)
-  - [Building](#building)
-  - [CI & Releases](#ci--releases)
+- [Table of Contents](#table-of-contents)
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Quick Start](#quick-start)
+- [Configuration](#configuration)
+- [CLI Reference](#cli-reference)
+- [Documentation](#documentation)
+- [Building](#building)
+- [CI & Releases](#ci--releases)
 
 ## Features
 
 - Four source types: `confluence` , `http` (HTML/Markdown/CSV pages), `file` (local `.md` / `.csv` / `.html`), `api` (any JSON endpoint)
 - Configurable field matching: table sources map column names (with aliases, case-insensitive), API sources map JSON field paths (`data.items`, `meta.name`, array indexes)
+- Row-level rules (table sources): `row_filter` keeps rows by keyword (OR semantics), `hostname` trims long hostnames to the first/last whitespace-separated word
 - Two write strategies: `merge` (update/append by `node_ip`, optional `prune`) and `replace` (source of truth rebuild)
 - Preserves unrelated config keys and comments; atomic write via temp-file + rename
 - Optional hot reload: calls the exporter's `GET /reload` only when something changed

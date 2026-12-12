@@ -7,5 +7,5 @@ scan_address_port:
 timeout_ms: 200      # 单端口拨号超时（毫秒）
 process: 58          # 单节点端口并发
 node_process: 5      # 节点并发
-scan_interval: 185   # 后台扫描周期（秒）
-debug: false
+scan_interval: 588   # 后台扫描周期（秒）
+debug: false         # debug 是否输出逐端口扫描日志. false/true

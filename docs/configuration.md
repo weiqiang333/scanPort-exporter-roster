@@ -10,6 +10,7 @@
 - [defaults](#defaults)
 - [sources 通用字段](#sources-通用字段)
 - [columns：表格列名匹配](#columns表格列名匹配)
+- [row_filter 与 hostname：行过滤与主机名清洗](#row_filter-与-hostname行过滤与主机名清洗)
 - [fields 与 items_path：API 字段路径](#fields-与-items_pathapi-字段路径)
 - [认证相关字段](#认证相关字段)
 - [命令行覆盖](#命令行覆盖)
@@ -70,6 +71,8 @@ sources: [ ... ]
 | `path` | string | file | 本地文件路径 |
 | `format` | string | file / http | `csv` / `markdown` / `html`；file 按扩展名推断，http 按 Content-Type 与内容嗅探 |
 | `columns` | map | confluence / http / file | 表格列名匹配，见下 |
+| `row_filter` | map | confluence / http / file | 按关键词过滤表格行，见下 |
+| `hostname` | map | confluence / http / file | hostname 清洗规则，见下 |
 | `items_path` / `fields` | string / map | api | JSON 路径匹配，见下 |
 
 各来源专属字段（`space`、`title`、`page_id`、`username`、`token`、`token_env`）见 [来源详解](sources.md)。
@@ -93,6 +96,40 @@ columns:
 - 找不到匹配列时该来源报错（`optional: true` 则跳过）
 
 行级规则：`node_ip` 为空的行跳过；`hostname` 为空回退为 IP；`ports` 为空回退为 `defaults.ports`。
+
+## row_filter 与 hostname：行过滤与主机名清洗
+
+表格类来源（confluence / http / file）的可选规则，不配置时行为与旧版完全一致：
+
+```yaml
+row_filter:
+  column: "账号.*"                          # 正则匹配表头，定位过滤列
+  contains_any: ["阿里云", "ECS /", "AWS "]  # 或关系：命中任一关键词才保留该行
+hostname:
+  take: last_word                           # 按空格分割取最后一段
+```
+
+### row_filter
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `column` | string | Go 正则，对表头匹配（忽略首尾空白），定位过滤列；可以是 `columns` 之外的任意列 |
+| `contains_any` | list | 关键词列表，**或关系**：单元格包含任一关键词即保留该行（大小写不敏感的子串匹配） |
+
+- `column` 或 `contains_any` 任一为空时不过滤
+- 表头匹配不到 `column` 的表格原样保留，不影响其他表格的选取
+- 正则非法时该来源报错（`optional: true` 则跳过）
+- 过滤发生在选表之前：若选中表的行全被过滤掉，返回空列表，不会回退到下一张表
+
+### hostname
+
+| 取值 | 行为 |
+| --- | --- |
+| `last_word` | hostname 按空白分割取最后一段 |
+| `first_word` | hostname 按空白分割取第一段 |
+| 留空 | 保留原值 |
+
+适合清理带长后缀的名称：`"alb-app-v2-0001 / DNS快照：alb-x.example.com"` 按 `last_word` 得到 `"DNS快照：alb-x.example.com"`，按 `first_word` 得到 `"alb-app-v2-0001"`。不含空白的值不受影响。
 
 ## fields 与 items_path：API 字段路径
 

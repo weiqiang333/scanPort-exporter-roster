@@ -42,6 +42,13 @@ sources:
   #     node_ip: ["公网IP", "公网 IP", "IP地址"]     # 页面实际表头为“公网 IP”（含空格）
   #     hostname: "主机名"
   #     ports: "端口列表"                  # 页面无此列时自动用 defaults.ports
+  #   # [可选] 行过滤：仅保留“账号...”列包含任一关键词的行（或关系）
+  #   row_filter:
+  #     column: "账号.*"                   # 正则匹配表头，定位过滤列
+  #     contains_any: ["阿里云", "ECS /", "AWS "]
+  #   # [可选] 用途列可能很长，按空格分割取最后一段
+  #   hostname:
+  #     take: last_word                    # last_word | first_word；留空则保留原值
 
   # 通用 HTTP 页面（HTML / Markdown / CSV，自动识别或 format 指定）
   # - name: http-page
