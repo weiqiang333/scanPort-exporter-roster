@@ -17,6 +17,7 @@ Keep the [scanPort-exporter](https://github.com/weiqiang333/scanPort-exporter) n
   - [CLI Reference](#cli-reference)
   - [Documentation](#documentation)
   - [Building](#building)
+  - [CI & Releases](#ci--releases)
 
 ## Features
 
@@ -112,6 +113,7 @@ All detailed docs live in [docs/](docs/) (Chinese, each with a table of contents
 | [Sources](docs/sources.md) | Per-source setup and extraction rules |
 | [Architecture](docs/architecture.md) | Layers, merge semantics, test seams |
 | [Development](docs/development.md) | Build, test, TDD workflow |
+| [CI & Releases](docs/ci.md) | GitHub Actions, Dependabot, templates |
 | [FAQ](docs/faq.md) | Common questions |
 
 ## Building
@@ -126,3 +128,12 @@ make dist VERSION=v0.1.0   # cross-compile into dist/
 Without make: `go build -ldflags "-X scanroster/internal/cli.Version=v0.1.0" -o scanroster .`
 
 If the default Go proxy is unreachable, use `GOPROXY=https://goproxy.cn,direct`.
+
+## CI & Releases
+
+- CI runs vet, tests (plus race detector on Linux) and a build on ubuntu + windows for every push/PR
+- Pushing a `v*` tag runs tests, cross-compiles all five platform binaries and publishes a GitHub Release with SHA256SUMS
+- Dependabot keeps Go modules and Actions up to date weekly
+- Pushes to the main branch deploy this documentation as a GitHub Pages site via Jekyll (`static.yml`)
+
+Details: [docs/ci.md](docs/ci.md).

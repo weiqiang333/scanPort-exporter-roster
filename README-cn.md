@@ -17,6 +17,7 @@
   - [命令行参考](#命令行参考)
   - [文档](#文档)
   - [构建](#构建)
+  - [CI 与发布](#ci-与发布)
 
 ## 特性
 
@@ -112,6 +113,7 @@ sources:
 | [来源详解](docs/sources.md) | 各来源配置与提取规则 |
 | [架构设计](docs/architecture.md) | 分层、合并语义、测试接缝 |
 | [开发指南](docs/development.md) | 构建、测试、TDD 流程 |
+| [CI 与发布](docs/ci.md) | GitHub Actions、Dependabot、模板 |
 | [常见问题](docs/faq.md) | FAQ |
 
 ## 构建
@@ -126,3 +128,12 @@ make dist VERSION=v0.1.0   # 交叉编译到 dist/
 没有 make 时：`go build -ldflags "-X scanroster/internal/cli.Version=v0.1.0" -o scanroster .`
 
 默认 Go 代理不可达时，使用 `GOPROXY=https://goproxy.cn,direct`。
+
+## CI 与发布
+
+- 每次 push/PR 在 ubuntu + windows 双系统上跑 vet、测试（Linux 额外跑 race 检测）与构建
+- 推送 `v*` tag 自动测试把关、交叉编译五个平台二进制并发布 GitHub Release（附 SHA256SUMS）
+- Dependabot 每周跟进 Go 依赖与 Actions 版本更新
+- 主分支 push 通过 Jekyll（`static.yml`）把本文档发布为 GitHub Pages 站点
+
+详见 [docs/ci.md](docs/ci.md)。
