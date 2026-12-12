@@ -1,0 +1,22 @@
+name: "功能建议 / Feature request"
+description: "新来源类型、新匹配能力或其他改进 / New source, matching capability, or improvement"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题 / Problem to solve
+      description: 从使用场景出发，而不是直接给方案 / Start from the use case
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的方案 / Proposed solution
+      description: 例如新的 source 类型、配置字段或命令行参数 / e.g. new source type, config field, CLI flag
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案 / Alternatives considered

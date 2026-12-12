@@ -1,0 +1,47 @@
+name: "Bug 报告 / Bug report"
+description: "同步结果不符合预期或进程报错 / Something is broken"
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述 / What happened
+      description: 实际行为与期望行为 / Actual vs expected behavior
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: scanroster 版本 / Version
+      description: 输出 of `scanroster version`
+      placeholder: v0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: 相关来源类型 / Source type involved
+      options:
+        - confluence
+        - http
+        - file
+        - api
+        - 其他 / other
+    validations:
+      required: true
+
+  - type: textarea
+    id: roster-config
+    attributes:
+      label: roster 配置 / Roster config
+      description: 贴出 scanroster.yml 相关片段，注意抹掉 token 等敏感信息 / Redact secrets
+      render: yaml
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 命令输出 / Command output
+      description: 完整的 stdout 与 stderr / Full stdout and stderr
+      render: text

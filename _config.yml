@@ -1,0 +1,32 @@
+# Jekyll 配置：GitHub Pages 文档站（.github/workflows/static.yml 构建）
+title: scanroster
+description: Keep the scanPort-exporter node list in sync / 自动维护 scanPort-exporter 节点清单
+theme: jekyll-theme-cayman
+
+plugins:
+  - jekyll-relative-links
+
+# 让 README 与 docs 中的 .md 互链在站点上正确跳转到渲染后的页面
+relative_links:
+  enabled: true
+  collections: true
+
+# 仓库内 Markdown 均无 front matter，用默认值让 Jekyll 渲染它们
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# 站点只包含文档，排除代码与构建产物
+exclude:
+  - internal/
+  - examples/
+  - .smoke/
+  - .github/
+  - go.mod
+  - go.sum
+  - main.go
+  - Makefile
+  - scanroster.exe
+  - vendor/
