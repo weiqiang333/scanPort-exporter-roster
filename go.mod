@@ -1,10 +1,10 @@
 module scanroster
 
-go 1.23
+go 1.26.0
 
 require (
 	github.com/virtomize/confluence-go-api v1.4.4
-	golang.org/x/net v0.30.0
+	golang.org/x/net v0.64.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
